@@ -1,0 +1,56 @@
+SHAMMAAS HONEY WEBSITE - SETUP GUIDE (Roman Urdu)
+=================================================
+
+FOLDER MEIN KYA HAI
+- SHAMMAAS HONEY.html   : poori website ek file mein. Computer par preview ke liye (double-click, Chrome).
+- netlify-upload\        : yahi folder Netlify par upload karna hai (asli website).
+- supabase-setup.sql     : Supabase database banane ki script.
+- set-domain.ps1         : domain khareedne ke baad apna domain SEO files mein daalta hai.
+- SETUP-GUIDE.txt        : yeh guide.
+
+Computer par (file ya localhost) Supabase ke bina admin bina password khulta hai, sirf dekhne ke liye.
+Live website par Supabase ke bina admin BAND rehta hai aur customers ko WhatsApp par order karne ko kaha jaata hai.
+
+STEP 1: SUPABASE (database aur admin login) - free
+1. supabase.com par account banayein, "New project" banayein.
+2. supabase-setup.sql Notepad mein kholein. Line jis mein 'your-gmail@gmail.com' likha hai,
+   wahan apna Gmail likhein. Yahi aapka admin email hoga.
+3. Supabase mein SQL Editor kholein, saara text paste karke "Run" dabayein.
+   (Pehle chala chuke hain to dobara chala dein, kuch delete nahi hota.)
+4. Website par Admin > "New admin? Set your password" se apna password banayein
+   aur Supabase ki confirmation email ka link dabayein.
+5. Project Settings > API se "Project URL" aur "anon public" key copy karein.
+6. netlify-upload\config.js Notepad mein kholein aur dono yahan paste karein:
+     supabaseUrl: "https://xxxx.supabase.co",
+     supabaseAnonKey: "eyJ...."
+   Save karein.
+
+STEP 2: DOMAIN (jab .com khareed lein)
+1. Is folder mein khali jagah par right-click > "Open in Terminal" aur chalayein:
+     powershell -ExecutionPolicy Bypass -File set-domain.ps1 apnadomain.com
+   Is se index.html, sitemap.xml aur robots.txt mein aapka domain aa jaata hai.
+
+STEP 3: NETLIFY
+1. app.netlify.com par login karein.
+2. "Add new site" > "Deploy manually" > netlify-upload folder ko drag karke chhod dein.
+3. Domain management > "Add a domain" > apna .com likhein.
+4. Netlify jo DNS records ya nameservers batata hai, wo domain wali company ki website par daalein.
+5. DNS chalne ke baad (kuch ghante) HTTPS/SSL Netlify khud laga deta hai.
+6. Supabase > Authentication > URL Configuration > Site URL: https://www.apnadomain.com
+Har update ke baad: Netlify > Deploys > naya netlify-upload folder drag karein.
+
+STEP 4: GOOGLE SEARCH CONSOLE
+1. search.google.com/search-console > "Add property" > "Domain" > apna domain.
+2. Google jo TXT record deta hai wo domain ke DNS mein daalein, phir "Verify".
+3. Sitemaps mein likhein: sitemap.xml > Submit.
+4. URL Inspection mein homepage daal kar "Request indexing" dabayein.
+5. Google Business Profile (business.google.com) par "SHAMMAAS HONEY, Kasur" ki listing banayein.
+
+ADMIN PANEL
+- Website & brand settings: naam, logo, WhatsApp number (link khud banta hai), TikTok,
+  phone, email, address, timings, aur Easypaisa / JazzCash QR aur on/off.
+- Payment methods: COD, Easypaisa, JazzCash on/off aur QR upload.
+  JazzCash abhi band hai. QR mil jaye to upload karein aur "Show JazzCash at checkout" tick karein.
+- Products (kai photos), Categories, Orders and payments, Delivery charges (hardware bhi),
+  Reviews, Videos, Admins.
+Supabase lagne ke baad har tabdeeli online save hoti hai aur sab visitors ko fauran dikhti hai.
