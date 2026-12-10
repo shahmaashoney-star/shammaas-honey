@@ -110,6 +110,10 @@ create table if not exists public.admins (
 );
 alter table public.admins add column if not exists created_at timestamptz default now();
 
+-- API access (what each user may actually do is limited by the row level security rules below)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to anon, authenticated;
+
 -- ---------- Admin check ----------
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = public as $$

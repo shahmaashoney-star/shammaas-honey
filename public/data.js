@@ -50,7 +50,7 @@ window.AN = (function () {
   const LOCAL = !/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost)$/.test(location.hostname);
   const CATS = [['honey','Honey'],['dates','Dates'],['nuts','Nuts'],['dried','Dried fruits'],['gifts','Gift boxes']];
 
-  const sb = (C.supabaseUrl && C.supabaseAnonKey && window.supabase) ? window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey) : null;
+  const sb = (C.supabaseUrl && C.supabaseAnonKey && window.supabase) ? window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey, {auth: {persistSession: false, autoRefreshToken: false, detectSessionInUrl: false}}) : null;
   const mode = sb ? 'supabase' : 'demo';
   const ok = r => { if (r.error) throw new Error(r.error.message); return r.data; };
   const clone = o => JSON.parse(JSON.stringify(o));
@@ -260,14 +260,6 @@ window.AN = (function () {
       try { sessionStorage.setItem('annahl_admin', email); } catch (e) {}
       return {email, demo: true};
     },
-    async setupPassword(email, password) {
-      // Supabase: an admin added by email creates their own password here.
-      email = String(email || '').trim().toLowerCase(); checkPw(password);
-      if (!sb) throw new Error('In demo mode the owner sets the password when adding an admin.');
-      const r = ok(await sb.auth.signUp({email, password}));
-      if (r.session) { const s = await this.session(); if (!s) { await sb.auth.signOut(); throw new Error('This email is not on the admin list. Ask the owner to add it first.'); } return s; }
-      return {confirm: true};
-    },
     async session() {
       if (sb) {
         const {data} = await sb.auth.getSession(); if (!data.session) return null;
@@ -286,14 +278,6 @@ window.AN = (function () {
       if (sb) return ok(await sb.from('admins').select('email, created_at').order('created_at'));
       await ensureDemo();
       return LS.get('admins', []).map(a => ({email: a.email, created_at: a.created_at}));
-    },
-    async addAdmin(email, password) {
-      email = String(email || '').trim().toLowerCase();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Enter a valid email.');
-      if (sb) return ok(await sb.from('admins').insert({email}));
-      checkPw(password);
-      const a = LS.get('admins', []); if (a.some(x => x.email === email)) throw new Error('This email is already an admin.');
-      a.push({email, hash: await hashPw(email, password), created_at: now()}); LS.set('admins', a);
     },
     async removeAdmin(email) {
       const list = await this.admins(); if (list.length <= 1) throw new Error('You cannot remove the last admin.');

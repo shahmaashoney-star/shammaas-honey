@@ -139,25 +139,23 @@ const ask = (msg, yes = 'Delete') => new Promise(res => { modal(`<h3>Are you sur
 const run = async (fn, okMsg) => { try { await fn(); if (okMsg) toast(okMsg); return true; } catch (x) { toast('Error: ' + x.message); return false; } };
 const view = () => $('#a_view');
 
-const login = (err, setup) => {
+const login = err => {
   view().innerHTML = `<div class="login"><form class="lbox" id="a_lf"><img src="${esc(AN.src('img/logo-sm.png'))}" width="72" height="64" alt="" style="object-fit:contain">
-  <h1>${setup ? 'Set your password' : 'Admin sign in'}</h1>
-  ${setup ? '<div class="mode">For admins the owner has added by email. Choose your password, then confirm the email Supabase sends you.</div>' : AN.mode === 'demo' ? '<div class="mode"><b>Demo mode.</b> Sign in with the demo admin set in config.js. Data is saved in this browser only.</div>' : ''}
-  <label for="a_le">Email<input id="a_le" type="email" autocomplete="username" required></label>
-  <label for="a_lp">Password<input id="a_lp" type="password" autocomplete="${setup ? 'new-password' : 'current-password'}" required minlength="${setup ? 8 : 1}"></label>
+  <h1>Admin sign in</h1>
+  ${AN.mode === 'demo' ? '<div class="mode"><b>Demo mode.</b> Sign in with the demo admin set in config.js. Data is saved in this browser only.</div>' : ''}
+  <label for="a_le">Email<input id="a_le" type="email" autocomplete="off" required></label>
+  <label for="a_lp">Password<input id="a_lp" type="password" autocomplete="off" required></label>
   ${err ? `<div class="err">${esc(err)}</div>` : ''}
-  <button class="btn em" type="submit" id="a_lb">${setup ? 'Create password' : 'Sign in'}</button>
-  ${AN.mode === 'supabase' ? `<button type="button" class="lnk" data-setup="${setup ? '' : '1'}">${setup ? 'I already have a password' : 'New admin? Set your password'}</button>` : ''}
+  <button class="btn em" type="submit" id="a_lb">Sign in</button>
   <button type="button" class="lnk" data-exit>Back to the store</button></form></div>`;
   $('#a_le').focus();
   $('#a_lf').onsubmit = async e => {
     e.preventDefault(); $('#a_lb').disabled = true;
     const em = $('#a_le').value, pw = $('#a_lp').value;
     try {
-      if (setup) { const r = await AN.setupPassword(em, pw); if (r.confirm) { login('Check your email and click the confirmation link, then sign in here.'); return; } A.user = r; }
-      else A.user = await AN.signIn(em, pw);
+      A.user = await AN.signIn(em, pw);
       await boot();
-    } catch (x) { login(x.message, setup); }
+    } catch (x) { login(x.message); }
   };
 };
 
@@ -276,9 +274,7 @@ const page = () => {
     const sb = AN.mode === 'supabase';
     m.innerHTML = `<div class="top"><h2>Admins</h2></div>
     <div class="two"><div class="panel"><h3>People who can open this panel</h3><div class="scroll"><table><thead><tr><th>Email</th><th class="hide-s">Added</th><th></th></tr></thead><tbody>${A.AD.map(a => `<tr><td>${esc(a.email)}${a.email.toLowerCase() === A.user.email.toLowerCase() ? '<span class="you">You</span>' : ''}</td><td class="hide-s">${date(a.created_at)}</td><td><div class="acts">${a.email.toLowerCase() === A.user.email.toLowerCase() || A.AD.length < 2 ? '' : `<button class="btn red sm" data-adel="${esc(a.email)}">Remove</button>`}</div></td></tr>`).join('')}</tbody></table></div></div>
-    <div><form class="panel" id="a_af"><h3>Add an admin</h3><div style="display:grid;gap:12px"><label for="a_ae">Email<input id="a_ae" type="email" required placeholder="name@gmail.com"></label>${sb ? '<p class="note" style="margin:0">They click Admin on the website, choose "New admin? Set your password", and confirm the email Supabase sends them.</p>' : '<label for="a_ap">Password for them, at least 8 characters<input id="a_ap" type="password" required minlength="8" autocomplete="new-password"></label>'}</div><div class="foot"><button class="btn" type="submit">Add admin</button></div></form>
-    <form class="panel" id="a_cf"><h3>Change my password</h3><div style="display:grid;gap:12px"><label for="a_c1">New password, at least 8 characters<input id="a_c1" type="password" required minlength="8" autocomplete="new-password"></label><label for="a_c2">Type it again<input id="a_c2" type="password" required minlength="8" autocomplete="new-password"></label></div><div class="foot"><button class="btn em" type="submit">Change password</button></div></form></div></div>`;
-    $('#a_af').onsubmit = async e => { e.preventDefault(); if (await run(async () => { await AN.addAdmin($('#a_ae').value, sb ? null : $('#a_ap').value); A.AD = await AN.admins(); }, 'Admin added')) shell(); };
+    <div><form class="panel" id="a_cf"><h3>Change my password</h3><div style="display:grid;gap:12px"><label for="a_c1">New password, at least 8 characters<input id="a_c1" type="password" required minlength="8" autocomplete="new-password"></label><label for="a_c2">Type it again<input id="a_c2" type="password" required minlength="8" autocomplete="new-password"></label></div><div class="foot"><button class="btn em" type="submit">Change password</button></div></form></div></div>`;
     $('#a_cf').onsubmit = async e => { e.preventDefault(); if ($('#a_c1').value !== $('#a_c2').value) { toast('The two passwords do not match'); return; } if (await run(() => AN.changePassword(A.user.email, $('#a_c1').value), 'Password changed')) e.target.reset(); };
   }
   if (t === 'settings') {
@@ -482,7 +478,7 @@ const boot = async () => {
 let pushed = false;
 const pushH = () => { if (!pushed) { try { history.pushState({anAdmin: 1}, ''); pushed = true; } catch (e) {} } };
 const exit = () => {
-  root.hidden = true; document.documentElement.style.overflow = '';
+  root.hidden = true; document.documentElement.style.overflow = ''; A.user = null; try { AN.signOut(); } catch (e) {}
   try { if (location.hash) history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
   if (pushed) { pushed = false; try { history.back(); } catch (e) {} }
   onClose();
@@ -498,7 +494,6 @@ const build = () => {
     const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.close !== undefined) { close(); return; }
     if (d.exit !== undefined) { exit(); return; }
-    if (d.setup !== undefined) { login('', !!d.setup); return; }
     if (d.tab) { if (d.tab !== A.tab) A.hist.push(A.tab); A.tab = d.tab; shell(); return; }
     if (d.back !== undefined) { A.tab = A.hist.pop() || 'dash'; shell(); return; }
     if (d.out !== undefined) { if (AN.mode === 'demo') { exit(); return; } await AN.signOut(); A.user = null; login(); return; }
@@ -551,8 +546,9 @@ return {
     if (AN.mode === 'demo' && !AN.LOCAL) { view().innerHTML = `<div class="login"><div class="lbox"><h1>Admin is locked</h1><div class="mode">Supabase is not connected yet, so nothing can be saved online. Fill in <b>supabaseUrl</b> and <b>supabaseAnonKey</b> in config.js and upload the website again. Then sign in here with your admin email and password.</div><button type="button" class="lnk" data-exit>Back to the store</button></div></div>`; return; }
     // Preview on this computer only (file or localhost, no Supabase): the panel opens without a password.
     if (AN.mode === 'demo') { try { const ad = await AN.admins(); A.user = {email: (ad[0] || {}).email || 'admin', demo: true}; } catch (x) { A.user = {email: 'admin', demo: true}; } boot(); return; }
-    try { A.user = await AN.session(); } catch (x) { A.user = null; }
-    if (A.user) boot(); else login();
+    // Always ask for the email and password again: any earlier session is ended first.
+    try { await AN.signOut(); } catch (x) {}
+    A.user = null; login();
   }
 };
 })();
