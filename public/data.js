@@ -10,7 +10,7 @@ window.AN = (function () {
     // Brand: changed from Admin > Website & brand settings.
     brand_name: 'SHAMMAAS HONEY', brand_tag: 'Honey, Dates & Dry Fruits', logo: 'img/logo.png',
     tiktok_user: '@shammaasfoods', tiktok_url: 'https://www.tiktok.com/@shammaasfoods',
-    announcement: 'Free delivery across Pakistan on orders over Rs 5,000, cash on delivery available',
+    announcement: 'Free delivery across Pakistan on orders over Rs 5,000 • Cash on delivery available • 100% pure and natural honey, dates and dry fruits • پاکستان بھر میں ۵۰۰۰ روپے سے زائد کے آرڈر پر مفت ڈلیوری',
     phone: '+92 328 1643749', whatsapp: '923281643749', email: '',
     address: 'Kasur, Punjab, Pakistan',
     hours: "Saturday to Thursday, 10 am to 10 pm. Friday after Jumu'ah.",

@@ -159,7 +159,7 @@ const login = err => {
   };
 };
 
-const TABS = [['dash', 'Dashboard'], ['products', 'Products'], ['categories', 'Categories'], ['orders', 'Orders & payments'], ['tracking', 'Order tracking / shipping'], ['reviews', 'Customer reviews'], ['media', 'Media gallery'], ['pages', 'Website pages'], ['menu', 'Menu'], ['delivery', 'Delivery charges'], ['pay', 'Payment methods'], ['seo', 'SEO settings'], ['settings', 'Website settings'], ['email', 'Email notifications'], ['admins', 'Admins']];
+const TABS = [['dash', 'Dashboard'], ['products', 'Products'], ['weights', 'Weight price list'], ['categories', 'Categories'], ['orders', 'Orders & payments'], ['tracking', 'Order tracking / shipping'], ['reviews', 'Customer reviews'], ['media', 'Media gallery'], ['pages', 'Website pages'], ['menu', 'Menu'], ['delivery', 'Delivery charges'], ['pay', 'Payment methods'], ['seo', 'SEO settings'], ['settings', 'Website settings'], ['email', 'Email notifications'], ['admins', 'Admins']];
 const shell = () => {
   const pend = A.R.filter(r => !r.approved).length, nw = A.O.filter(o => isNew(o) || o.payment_status === 'Pending').length;
   const cnt = {products: A.P.length, categories: CATS().length, orders: nw || '', tracking: A.O.filter(o => !['Delivered', 'Cancelled'].includes(o.status)).length || '', reviews: pend || '', pages: A.PG.length || '', admins: A.AD.length};
@@ -320,6 +320,32 @@ const page = () => {
   if (t === 'pay') {
     m.innerHTML = `<div class="top"><h2>Payment methods</h2></div>${payForm()}`;
     wirePay();
+  }
+  if (t === 'weights') {
+    const D0 = [[125, 25], [250, 40], [500, 200 / 3], [750, 85], [1000, 100], [1500, 150], [2000, 200], [3000, 300], [4000, 400], [5000, 500], [10000, 1000]];
+    const cur = (Array.isArray(A.S.weight_prices) && A.S.weight_prices.length ? A.S.weight_prices.map(x => [+x.g, +x.pct, x.on !== false]) : D0.map(x => [x[0], x[1], true])).sort((a, b) => a[0] - b[0]);
+    const rowH = (g, pct, on) => `<tr><td><input type="checkbox" class="w_on" ${on ? 'checked' : ''} aria-label="Show this weight"></td><td><input type="number" class="w_g" min="1" step="1" value="${esc(g)}" style="width:110px" aria-label="Weight in grams"></td><td><input type="number" class="w_p" min="1" value="${esc(Math.round(pct * 100) / 100)}" step="0.01" style="width:110px" aria-label="Percent of the 1 kg price"></td><td class="n w_ex"></td><td><button class="btn red sm" type="button" data-wdel>Remove</button></td></tr>`;
+    m.innerHTML = `<div class="top"><h2>Weight price list</h2></div>
+    <form class="panel" id="a_wf"><p class="note" style="margin-top:0">The product price is the price of 1 kg. For each weight below, choose what percent of the 1 kg price the customer pays. Example: 500 g at 66.7% on a Rs 3,000 product is Rs 2,000. Untick a weight to hide it. If a customer types their own weight, the price is worked out between the nearest weights in this list.</p>
+    <label for="w_ex" style="max-width:260px">Try with a 1 kg price of (Rs)<input id="w_ex" type="number" min="1" value="3000"></label>
+    <div class="scroll"><table><thead><tr><th>Show</th><th>Weight (grams)</th><th>% of 1 kg price</th><th style="text-align:end">Price for the example</th><th></th></tr></thead><tbody id="w_rows">${cur.map(x => rowH(x[0], x[1], x[2])).join('')}</tbody></table></div>
+    <div class="foot" style="gap:8px;flex-wrap:wrap"><button class="btn ghost" type="button" id="w_add">Add a weight</button><button class="btn ghost" type="button" id="w_rst">Reset to the standard list</button><button class="btn" type="submit">Save weight price list</button></div></form>`;
+    const calc = () => { const base = +$('#w_ex').value || 0; m.querySelectorAll('#w_rows tr').forEach(r => { const p = +r.querySelector('.w_p').value || 0; r.querySelector('.w_ex').textContent = fmt(Math.round(base * p / 100)); }); };
+    const fill = l => { $('#w_rows').innerHTML = l.map(x => rowH(x[0], x[1], x[2])).join(''); calc(); };
+    calc();
+    $('#a_wf').addEventListener('input', calc);
+    $('#a_wf').addEventListener('click', e => { if (e.target.closest('[data-wdel]')) e.target.closest('tr').remove(); });
+    $('#w_add').onclick = () => { $('#w_rows').insertAdjacentHTML('beforeend', rowH(1000, 100, true)); calc(); };
+    $('#w_rst').onclick = () => fill(D0.map(x => [x[0], x[1], true]));
+    $('#a_wf').onsubmit = e => {
+      e.preventDefault();
+      const l = [...m.querySelectorAll('#w_rows tr')].map(r => ({g: Math.round(+r.querySelector('.w_g').value), pct: Math.round((+r.querySelector('.w_p').value) * 100) / 100, on: r.querySelector('.w_on').checked}));
+      if (l.some(x => !(x.g > 0) || !(x.pct > 0))) { toast('Every weight and percent must be more than 0', 'err'); return; }
+      if (new Set(l.map(x => x.g)).size !== l.length) { toast('A weight is listed twice', 'err'); return; }
+      if (!l.some(x => x.on)) { toast('Keep at least one weight ticked', 'err'); return; }
+      l.sort((a, b) => a.g - b.g);
+      run(() => saveS({weight_prices: l}), 'Weight price list saved').then(ok => ok && page());
+    };
   }
   if (t === 'delivery') {
     const S = A.S, cf = S.city_fees || [];
