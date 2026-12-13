@@ -367,6 +367,39 @@ nav button.tu::after,nav a.tu::after{transform:scaleX(1)}
 .cb h3 button.tu,.fcols .tu,.rm.tu{background-size:100% 2px;transform:scale(1.04)}
 .cat.tu{transform:scale(1.05);border-color:var(--gold)}.cat.tu .t{background-size:100% 2px}
 .tools h2.tu,.sunnah h2.tu,.sc h3.tu{background-size:100% 3px}
+/* brand, logo, hero picture, header buttons */
+.logo{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.logo img.mark{transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .4s}
+.logo .wm b,.hero h1 [data-bn]{background-image:linear-gradient(#f2a516,#f2a516);background-repeat:no-repeat;background-position:0 100%;background-size:0 3px;transition:background-size .45s cubic-bezier(.2,.8,.2,1),color .35s,transform .3s;display:inline-block;transform-origin:left center;padding-bottom:2px}
+.hpic{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s,filter .5s}
+.hpic img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.admbtn,.ic{transition:background-color .35s,color .35s,transform .22s,box-shadow .35s,border-color .35s}
+.admbtn span{background-image:linear-gradient(#f2a516,#f2a516);background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;transition:background-size .4s cubic-bezier(.2,.8,.2,1)}
+.ic svg,.admbtn svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#wishBtn:has(#wn:not([data-n="0"])) svg path{fill:#d6334a;stroke:#d6334a}#wishBtn[data-has] svg path,#wishBtn.tu svg path{stroke:#d6334a}
+@media(hover:hover){
+ .logo:hover{transform:scale(1.04)}
+ .logo:hover img.mark{transform:scale(1.14) rotate(-4deg);filter:drop-shadow(0 4px 8px #c9962288)}
+ .logo:hover .wm b{background-size:100% 3px;color:#d98f00}
+ .hero h1:hover [data-bn]{background-size:100% 3px;color:#f2a516;transform:scale(1.03)}
+ .hpic:hover{transform:scale(1.03);box-shadow:0 0 0 12px #f2a51638,0 24px 48px #0006;filter:saturate(1.15)}
+ .hpic:hover img{transform:scale(1.07)}
+ .admbtn:hover{transform:scale(1.07);background:#f2a516;color:#1b1f1d;box-shadow:0 6px 16px #f2a51666}
+ .admbtn:hover span{background-size:100% 2px;background-image:linear-gradient(#1b1f1d,#1b1f1d)}
+ .admbtn:hover svg,.ic:hover svg{transform:scale(1.18) rotate(-6deg)}
+ .ic:hover{transform:scale(1.08);background:#f2a516;color:#1b1f1d;border-color:#f2a516;box-shadow:0 6px 16px #f2a51666}
+ #wishBtn:hover{background:#fde8ec;color:#d6334a;border-color:#d6334a;box-shadow:0 6px 16px #d6334a44}
+}
+.logo.tu{transform:scale(1.06)}.logo.tu img.mark{transform:scale(1.18) rotate(-5deg);filter:drop-shadow(0 4px 8px #c9962299)}
+.logo.tu .wm b,.hero h1.tu [data-bn]{background-size:100% 3px;color:#f2a516!important;transform:scale(1.05)}
+.logo.tu,.logo.tu *{color:inherit}.logo.tu .wm b{color:#d98f00!important}
+.hpic.tu{transform:scale(1.04);box-shadow:0 0 0 12px #f2a51645,0 18px 40px #0006;filter:saturate(1.2) brightness(1.05)}
+.admbtn.tu,.ic.tu{transform:scale(1.12);background:#f2a516!important;color:#1b1f1d!important;box-shadow:0 6px 16px #f2a51677}
+.admbtn.tu span{background-size:100% 2px;background-image:linear-gradient(#1b1f1d,#1b1f1d)}
+#wishBtn.tu{background:#fde8ec!important;color:#d6334a!important}
+.heart{transition:transform .25s,background-color .3s,box-shadow .3s}
+.heart[aria-pressed=true]{background:#fde8ec;box-shadow:0 0 0 3px #d6334a33}
+.heart:hover svg path{stroke:#d6334a}
 .heart:active{transform:scale(.88)}
 .heart[aria-pressed=true]{animation:hpop .45s ease}
 @keyframes hpop{40%{transform:scale(1.3)}}
@@ -742,7 +775,7 @@ $('#vgrid').innerHTML=VAR.map(x=>`<article class="vc"><div class="im"><img data-
 $('#bgrid').innerHTML=BEN.map(x=>`<article class="vc"><div class="im"><img data-hide src="${PH(x.img,700)}" alt="${x.t}" loading="lazy"></div><div class="tx"><h3>${x.t} <span lang="ur" dir="rtl">${x.ar}</span></h3><p>${x.d}</p><button class="btn em" data-go="${x.go}">Shop ${x.t.split(' ')[0].toLowerCase()}</button></div></article>`).join('');
 $('#sg').innerHTML=SUN.map(x=>`<div class="sc"><div class="im">${svgArt(x.art,x.go)}<img data-hide src="${PH(x.img,800)}" alt="${x.t}" loading="lazy"></div><div class="tx"><h3>${x.t}</h3><q>${x.q}</q><span class="src">${x.src}</span><button class="btn" data-go="${x.go}">Shop ${x.t.toLowerCase()}</button></div></div>`).join('');
 
-{const TU='nav button,nav a,.fcols button,.fcols a,.cb h3 button,.cat,.rm,.tools h2,.sunnah h2,.sc h3';let tuEl=null;const tuOn=e=>{const t=e.target.closest&&e.target.closest(TU);if(t&&!e.target.closest('#adm')){tuEl=t;t.classList.add('tu')}};const tuOff=()=>{if(tuEl){const x=tuEl;tuEl=null;setTimeout(()=>x.classList.remove('tu'),520)}};
+{const TU='.logo,.hero h1,.hpic,.admbtn,.ic,nav button,nav a,.fcols button,.fcols a,.cb h3 button,.cat,.rm,.tools h2,.sunnah h2,.sc h3';let tuEl=null;const tuOn=e=>{const t=e.target.closest&&e.target.closest(TU);if(t&&!e.target.closest('#adm')){tuEl=t;t.classList.add('tu')}};const tuOff=()=>{if(tuEl){const x=tuEl;tuEl=null;setTimeout(()=>x.classList.remove('tu'),520)}};
 document.addEventListener('touchstart',tuOn,{passive:true});document.addEventListener('mousedown',tuOn);document.addEventListener('touchend',tuOff,{passive:true});document.addEventListener('touchcancel',tuOff,{passive:true});document.addEventListener('mouseup',tuOff);}
 {let tzEl=null;const clr=()=>{if(tzEl){const e=tzEl;tzEl=null;setTimeout(()=>e.classList.remove('tz'),160)}};
 document.addEventListener('touchstart',e=>{if(e.target.closest('#adm'))return;const t=e.target,x=e.touches[0];const tx=t.closest('h1,h2,h3,p,li,.org,.arn,.pr');if(tx&&!t.closest('button,a,input,select,textarea')){tzEl=tx;tx.classList.add('tz')}
