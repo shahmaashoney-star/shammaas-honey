@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHAMMAAS HONEY | Buy Original Pure Honey, Dates &amp; Dry Fruits Online in Pakistan</title>
-<meta name="description" content="SHAMMAAS HONEY (Shammaas Honey &amp; Foods), Kasur: original pure natural honey, premium dates and dry fruits. Order online with delivery across Pakistan. Cash on delivery, Easypaisa and JazzCash.">
-<meta name="keywords" content="Shammaas Honey, Shammaas Honey and Foods, Shammaas Foods, Shammaas Honey Kasur, pure honey Pakistan, original pure honey, natural honey, buy pure honey online, honey shop Pakistan, premium dates Pakistan, dry fruits Pakistan, Sidr honey, Ajwa dates">
+<title>Shammaas Honey | Pure Honey, Dates &amp; Dry Fruits in Pakistan</title>
+<meta name="description" content="Buy original pure honey, Ajwa and Sukkari dates online from Shammaas Honey, Kasur. Free delivery over Rs 5,000 across Pakistan. Cash on delivery available.">
+<meta name="keywords" content="Shammaas Honey, Shammaas Honey and Foods, Shammaas Foods, Shammaas Honey Kasur, pure honey Pakistan, original pure honey, natural honey, buy pure honey online, honey shop Pakistan, premium dates Pakistan, dry fruits Pakistan, Sidr honey, Ajwa dates, Sukkari dates Pakistan, Beri honey price, Karachi honey, Jangli honey, asli shehad Kasur, khalis shehad online, honey cash on delivery Pakistan">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.YOUR-DOMAIN.com/">
 <meta name="theme-color" content="#0c4636">
@@ -57,10 +57,10 @@ a{color:inherit}img{max-width:100%;display:block}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
 .strip{background:linear-gradient(90deg,var(--em),color-mix(in srgb,var(--em) 80%,#000) 50%,var(--em));color:var(--emink);font-size:14px;font-weight:600;padding:0;overflow:hidden;direction:ltr;border-bottom:2px solid var(--gold)}
-.strip .mq{display:flex;width:max-content;animation:mq 38s linear infinite}.strip:hover .mq{animation-play-state:paused}
+.strip .mq{display:flex;width:max-content;animation:mq 40s linear infinite;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}.strip:hover .mq{animation-play-state:paused}
 .strip .mi{display:inline-flex;align-items:center;gap:14px;padding:9px 0 9px 14px;white-space:nowrap;letter-spacing:.02em}.strip .mi:after{content:"\2726";color:var(--gold);font-size:12px;margin-left:14px}
-@keyframes mq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.strip .mq{animation:none;width:auto;justify-content:center;flex-wrap:wrap}.strip .mq .mi:nth-child(n+4){display:none}}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@-webkit-keyframes mq{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-50%,0,0)}}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
@@ -156,7 +156,7 @@ select{font:16px Figtree,sans-serif;color:var(--ink);background:var(--card);bord
 .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
 .card:hover{transform:translateY(-3px)}
 .pic{display:block;width:100%;border:0;padding:0;background:var(--tile);aspect-ratio:200/160;overflow:hidden}
-.pic img{width:100%;height:100%;object-fit:cover}
+.pic img{width:100%;height:100%;object-fit:contain}
 .pic svg{width:100%;height:100%;padding:12px 10px 4px}
 .heart{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center}
 .heart[aria-pressed=true] path{fill:#d6334a;stroke:#d6334a}
@@ -212,7 +212,7 @@ footer{background:var(--em2);color:var(--emink);font-size:14px}
 .mg .pic{aspect-ratio:auto;height:100%;min-height:300px}
 .pic.gal{position:relative}
 .gtrack{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gtrack::-webkit-scrollbar{display:none}
-.gtrack>img,.gtrack>svg{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.gtrack>img,.gtrack>svg{flex:0 0 100%;width:100%;height:100%;object-fit:contain;background:var(--tile);scroll-snap-align:start}
 .gnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:#fffe;color:#10201a;font-size:26px;line-height:1;display:grid;place-items:center;box-shadow:0 2px 8px #0003;padding:0}
 .gnav.prev{left:10px}.gnav.next{right:10px}
 .gdots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
@@ -308,6 +308,42 @@ input[type=text],input[type=tel],textarea{font:16px Figtree,sans-serif;color:var
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cb{padding:10px 12px 12px}.cb h3{font-size:18px}.row{flex-direction:column;align-items:stretch}.add{width:100%}.steps{grid-template-columns:minmax(0,1fr)}.sc{display:flex}.sc .im{aspect-ratio:16/9}.logo small{display:none}.hero p.lead{font-size:17px}.mb,.mrev{padding:20px}}
 @media(max-width:600px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ccard{aspect-ratio:1}.ccard>span{font-size:19px}.tform{grid-template-columns:minmax(0,1fr)}.steps2{grid-template-columns:minmax(0,1fr);gap:14px}.steps2 li{text-align:start;padding:2px 0 0 36px}.steps2 li::before{left:0;top:0;transform:none}.steps2 li::after{display:none}.cat{padding-right:14px;min-height:50px}.cat .ph{width:38px;height:38px}}
 @media(max-width:420px){.admbtn span{display:none}.admbtn{width:44px;padding:0;justify-content:center}.hd{gap:6px;padding-inline:14px}.logo{gap:6px}.logo .mark,.logo img.mark{width:44px;height:39px}.wa-fab{right:12px;bottom:12px;width:52px;height:52px}.logo .wm b{font-size:17px;letter-spacing:.08em}.ic,.admbtn{width:40px;height:40px}.logo .wm small{font-size:8.5px;letter-spacing:.16em}}
+/* premium shop layout, animations (final upgrade) */
+.grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px 28px;padding:6px 4px 14px}
+.card{border-radius:22px;box-shadow:0 2px 10px #0a1f1a14;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;will-change:transform;-webkit-tap-highlight-color:transparent}
+.card .pic{aspect-ratio:1/1;background:var(--tile);cursor:pointer}
+.card .pic img{transition:transform .5s cubic-bezier(.2,.8,.2,1);padding:6px}
+.card .cb{padding:16px 18px 18px;gap:6px}
+.card .cb h3{font-size:22px;line-height:1.25}
+.card .row{padding-top:8px}
+.card .pr{font-size:21px}
+.btns{display:flex;gap:10px;margin-top:10px}
+.btns .add,.btns .ovb{flex:1 1 0;width:auto;min-height:46px;padding:0 10px;border-radius:999px;border:0;font-weight:700;font-size:15px;white-space:nowrap}
+.ovb{background:#1b1f1d;color:#fff}
+.add,.ovb,.btn,.heart,.gnav,.ic,nav button,nav a,.cat,.tab{transition:background-color .35s ease,color .35s ease,transform .18s ease,box-shadow .35s ease,filter .3s ease,border-color .35s}
+@media(hover:hover){
+ .card:hover{transform:translateY(-8px) scale(1.035);box-shadow:0 22px 44px #0a1f1a33;z-index:3;border-color:var(--gold)}
+ .card:hover .pic img{transform:scale(1.04)}
+ .ovb:hover{background:#17803f;color:#fff}
+ .add:hover{background:var(--gold);color:var(--goldink)}
+ .btn:hover{filter:none;background:#17803f;color:#fff}
+ .btn.alt:hover{background:#17803f;color:#fff;border-color:#17803f}
+ nav button:hover,nav a:hover{color:var(--gold)}
+}
+.card:active{transform:scale(1.03);box-shadow:0 14px 30px #0a1f1a2b}
+.ovb:active,.btn:active,.add:active,.btn.alt:active,.btn.em:active{background:#17803f!important;color:#fff!important;transform:scale(.96)}
+.add.done{background:#17803f;color:#fff;animation:addpop .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes addpop{0%{transform:scale(1)}35%{transform:scale(1.12);box-shadow:0 0 0 8px #17803f33}100%{transform:scale(1);box-shadow:0 0 0 0 #17803f00}}
+.bump{animation:bump .6s ease}
+@keyframes bump{0%,100%{transform:scale(1)}30%{transform:scale(1.28) rotate(-8deg)}60%{transform:scale(.94)}}
+.tz{transform:scale(1.05)!important;transform-origin:left center;transition:transform .2s ease}
+.rip{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#c9962255;pointer-events:none;z-index:9999;animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(14);opacity:0}}
+#modal.on .mb{animation:mIn .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes mIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:1100px){.hd{flex-wrap:wrap;row-gap:6px}nav{order:4;flex-basis:100%;overflow-x:auto}.srch{order:3;flex:1 1 220px;width:auto}.logo{margin-inline-end:auto}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 20px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.card .cb{padding:10px 12px 12px}.card .cb h3{font-size:17px}.card .pr{font-size:17px}.btns{flex-direction:column;gap:8px}.btns .add,.btns .ovb{min-height:44px;width:100%;font-size:14px}}
 </style>
 </head>
 <body>
@@ -518,7 +554,7 @@ const artOf=p=>artFor(p.category);
 const pimgs=p=>(p.images&&p.images.length?p.images:(p.image_url?[p.image_url]:[])).filter(Boolean);
 /* Product page photo slider: swipe on mobile, arrows and dots on desktop. */
 const gallery=p=>{const a=pimgs(p);if(a.length<2)return`<div class="pic">${pimg(p)}</div>`;return`<div class="pic gal"><div class="gtrack" id="gtrack">${a.map((u,i)=>`<img src="${esc(AN.src(u))}" alt="${esc(p.name)}, photo ${i+1} of ${a.length}">`).join('')}</div><button class="gnav prev" data-gnav="-1" aria-label="Previous photo">‹</button><button class="gnav next" data-gnav="1" aria-label="Next photo">›</button><div class="gdots">${a.map((u,i)=>`<button data-gi="${i}" aria-label="Show photo ${i+1}" aria-current="${i?'false':'true'}"></button>`).join('')}</div></div>`};
-const pimg=(p,lazy)=>p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" data-pid="${esc(p.id)}"${lazy?' loading="lazy"':''}>`:artOf(p);
+const pimg=(p,lazy)=>p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}${p.category==='honey'?' - pure natural honey':p.category==='dates'?' - premium dates':' - Shammaas Honey'}, Kasur Pakistan" data-pid="${esc(p.id)}"${lazy?' loading="lazy"':''}>`:artOf(p);
 const catPh=k=>{const c=catOf(k);return c&&c[2]?`<img src="${esc(AN.src(c[2]))}" alt="" data-cat="${esc(k)}" loading="lazy">`:artFor(k)};
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG')return;if(t.dataset.pid){const p=byId(t.dataset.pid);t.outerHTML=p?artOf(p):''}else if(t.dataset.cat){t.outerHTML=artFor(t.dataset.cat)}else if(t.dataset.hide!==undefined)t.remove()},true);
 const rStats=id=>{const r=st.R.filter(x=>x.product_id===id);return r.length?{n:r.length,avg:r.reduce((a,x)=>a+x.rating,0)/r.length}:null};
@@ -574,7 +610,7 @@ const emptyBox=()=>{const c=catOf(st.cat)||CATS[0],wa=`<a class="btn em" href="$
 const renderGrid=()=>{const a=list(),lbl=(catOf(st.cat)||CATS[0])[1];
  $('#shopTitle').textContent=st.q?`Results for “${st.q}”`:lbl;$('#count').textContent=a.length+(a.length===1?' product':' products');
  $('#grid').innerHTML=a.length?a.map(cardHtml).join(''):emptyBox()};
-const cardHtml=p=>{const r=rStats(p.id);return `<article class="card">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<button class="pic" data-open="${esc(p.id)}" aria-label="View ${esc(p.name)}">${pimg(p,1)}</button><button class="heart" data-wish="${esc(p.id)}" aria-pressed="${st.wish.includes(p.id)}" aria-label="Save ${esc(p.name)}">${heartSvg}</button><div class="cb"><span class="org">${esc(p.origin)}</span><h3><button data-open="${esc(p.id)}">${esc(p.name)}</button></h3><p class="arn" dir="rtl" lang="ar">${esc(p.name_ar)}</p>${r?`<span class="stars">${starTxt(r.avg)} <small>(${r.n})</small></span>`:''}<div class="row"><span class="pr"><small>${p.category==='gifts'?'Per box':'Per kg'}</small>${fmt(price(p,d1(p)))}</span><button class="add" data-add="${esc(p.id)}">Add to cart</button></div></div></article>`};
+const cardHtml=p=>{const r=rStats(p.id);return `<article class="card">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<button class="pic" data-open="${esc(p.id)}" aria-label="View ${esc(p.name)}">${pimg(p,1)}</button><button class="heart" data-wish="${esc(p.id)}" aria-pressed="${st.wish.includes(p.id)}" aria-label="Save ${esc(p.name)}">${heartSvg}</button><div class="cb"><span class="org">${esc(p.origin)}</span><h3><button data-open="${esc(p.id)}">${esc(p.name)}</button></h3><p class="arn" dir="rtl" lang="ar">${esc(p.name_ar)}</p>${r?`<span class="stars">${starTxt(r.avg)} <small>(${r.n})</small></span>`:''}<div class="row"><span class="pr"><small>${p.category==='gifts'?'Per box':'Per kg'}</small>${fmt(price(p,d1(p)))}</span></div><div class="btns"><button class="ovb" data-open="${esc(p.id)}" aria-label="Overview of ${esc(p.name)}">Overview</button><button class="add" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to cart">Add to cart</button></div></div></article>`};
 const renderReviews=()=>{const r=st.R.filter(x=>byId(x.product_id)).slice(0,6);$('#reviews').hidden=!r.length;$('#rsum').textContent=r.length?`${(r.reduce((a,x)=>a+x.rating,0)/r.length).toFixed(1)} out of 5 from ${r.length} review${r.length>1?'s':''}`:'';
  $('#rg').innerHTML=r.map(x=>{const p=byId(x.product_id);return `<div class="rv"><span class="stars" style="font-size:18px">${starTxt(x.rating)}</span><p>${esc(x.comment)}</p><span class="who">${esc(x.name)}</span>${p?`<button class="rm" style="text-align:start" data-open="${esc(p.id)}">On ${esc(p.name)}</button>`:''}</div>`}).join('')};
 const renderVideos=()=>{$('#videos').hidden=!st.V.length;$('#vg').innerHTML=st.V.map(v=>{const y=AN.ytId(v.url);return `<div class="vd"><div class="fr">${y?`<iframe src="https://www.youtube-nocookie.com/embed/${y}" title="${esc(v.title)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`:`<video src="${esc(v.url)}" controls preload="metadata"></video>`}</div><p>${esc(v.title)}</p></div>`}).join('')};
@@ -587,6 +623,7 @@ const renderSettings=()=>{renderBrand();{const it=String(S.announcement||'').spl
 const badges=()=>{const n=Object.entries(st.cart).filter(([k])=>byId(k.split(':')[0])).reduce((a,[,b])=>a+b,0);$('#cn').textContent=n;$('#cn').dataset.n=n;const w=st.wish.filter(byId).length;$('#wn').textContent=w;$('#wn').dataset.n=w};
 const render=()=>{renderCats();renderGrid();renderReviews();renderVideos();badges()};
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+const cardAdded=b=>{if(b){b.classList.remove('done');void b.offsetWidth;b.classList.add('done');setTimeout(()=>b.classList.remove('done'),1100)}const c=document.querySelector('[aria-label="Open cart"]');if(c){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),700)}};
 const addCart=(id,i,q)=>{const k=id+':'+i;st.cart[k]=(st.cart[k]||0)+q;save();badges();const p=byId(id);toast(`${p.name} (${wt(p,i)[0]}) added to cart`);if($('#drawer').classList.contains('on'))drawCart()};
 let mv={id:null,i:4,q:1,rate:5,sent:false,cw:''};
 const cwOk=()=>{const k=parseFloat(mv.cw);return k>=0.125&&k<=50};
@@ -671,6 +708,10 @@ $('#vgrid').innerHTML=VAR.map(x=>`<article class="vc"><div class="im"><img data-
 $('#bgrid').innerHTML=BEN.map(x=>`<article class="vc"><div class="im"><img data-hide src="${PH(x.img,700)}" alt="${x.t}" loading="lazy"></div><div class="tx"><h3>${x.t} <span lang="ur" dir="rtl">${x.ar}</span></h3><p>${x.d}</p><button class="btn em" data-go="${x.go}">Shop ${x.t.split(' ')[0].toLowerCase()}</button></div></article>`).join('');
 $('#sg').innerHTML=SUN.map(x=>`<div class="sc"><div class="im">${svgArt(x.art,x.go)}<img data-hide src="${PH(x.img,800)}" alt="${x.t}" loading="lazy"></div><div class="tx"><h3>${x.t}</h3><q>${x.q}</q><span class="src">${x.src}</span><button class="btn" data-go="${x.go}">Shop ${x.t.toLowerCase()}</button></div></div>`).join('');
 
+{let tzEl=null;const clr=()=>{if(tzEl){const e=tzEl;tzEl=null;setTimeout(()=>e.classList.remove('tz'),160)}};
+document.addEventListener('touchstart',e=>{if(e.target.closest('#adm'))return;const t=e.target,x=e.touches[0];const tx=t.closest('h1,h2,h3,p,li,.org,.arn,.pr');if(tx&&!t.closest('button,a,input,select,textarea')){tzEl=tx;tx.classList.add('tz')}
+ if(!t.closest('button,a,input,select,textarea,label,[data-open],.card')){const r=document.createElement('span');r.className='rip';r.style.left=x.clientX+'px';r.style.top=x.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),650)}},{passive:true});
+document.addEventListener('touchend',clr,{passive:true});document.addEventListener('touchcancel',clr,{passive:true});}
 document.addEventListener('click',ev=>{if(ev.target.closest('#adm'))return;const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.go||d.jump)leavePage();
  if(d.cat){setCat(d.cat);return}
@@ -678,7 +719,7 @@ document.addEventListener('click',ev=>{if(ev.target.closest('#adm'))return;const
  if(d.jump){closeAll();$('#'+d.jump).scrollIntoView();if(d.jump==='track')setTimeout(()=>$('#tid').focus({preventScroll:true}),400);return}
  if(d.open){openModal(d.open);return}
  if(d.wish){const i=st.wish.indexOf(d.wish);if(i<0){st.wish.push(d.wish);toast('Saved to your list')}else st.wish.splice(i,1);save();renderCats();renderGrid();badges();if($('#modal').classList.contains('on'))drawModal();return}
- if(d.add){const ap=byId(d.add);addCart(d.add,ap&&ad1(p),1);return}
+ if(d.add){const ap=byId(d.add);if(!ap)return;addCart(d.add,d1(ap),1);cardAdded(b);return}
  if(d.w!==undefined){mv.i=+d.w;mv.cw='';drawModal();return}
  if(d.mq){mv.q=Math.max(1,Math.min(50,mv.q+ +d.mq));drawModal();return}
  if(d.rate){mv.rate=+d.rate;b.parentNode.querySelectorAll('button').forEach((x,i)=>{x.classList.toggle('on',i<mv.rate);x.setAttribute('aria-checked',i+1===mv.rate)});return}

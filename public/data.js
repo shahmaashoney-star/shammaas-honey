@@ -26,9 +26,9 @@ window.AN = (function () {
     jc_on: false, jc_name: 'SHAMMAAS HONEY', jc_number: '', jc_qr: '',
     ep_note: 'Send the amount, then upload a screenshot of the payment.', jc_note: 'Send the amount, then upload a screenshot of the payment.',
     // SEO (Admin > SEO settings)
-    seo_title: 'SHAMMAAS HONEY | Buy Original Pure Honey, Dates & Dry Fruits Online in Pakistan',
-    seo_description: 'SHAMMAAS HONEY (Shammaas Honey & Foods), Kasur: original pure natural honey, premium dates and dry fruits. Order online with delivery across Pakistan. Cash on delivery, Easypaisa and JazzCash.',
-    seo_keywords: 'Shammaas Honey, Shammaas Honey and Foods, Shammaas Honey Centre, Shammaas Foods, Shammaas Honey Kasur, pure honey Pakistan, original pure honey, natural honey, premium honey Pakistan, buy pure honey online, honey shop Pakistan, premium dates Pakistan, dry fruits Pakistan',
+    seo_title: 'Shammaas Honey | Pure Honey, Dates & Dry Fruits in Pakistan',
+    seo_description: 'Buy original pure honey, Ajwa and Sukkari dates online from Shammaas Honey, Kasur. Free delivery over Rs 5,000 across Pakistan. Cash on delivery available.',
+    seo_keywords: 'Shammaas Honey, Shammaas Honey and Foods, Shammaas Honey Centre, Shammaas Foods, Shammaas Honey Kasur, pure honey Pakistan, original pure honey, natural honey, premium honey Pakistan, buy pure honey online, honey shop Pakistan, premium dates Pakistan, dry fruits Pakistan, Sukkari dates Pakistan, Ajwa dates price, Beri honey, Karachi honey, Jangli honey, asli shehad Kasur, khalis shehad online, honey cash on delivery Pakistan',
     // E-mail notifications (Admin > Email notifications). Sent by the Netlify function "notify".
     notify_email: 'shammaasfoods@gmail.com',
     notify: {admin_order: true, admin_proof: true, cust_confirm: true, cust_payment: true, cust_status: true, cust_location: true, cust_eta: true, cust_message: true},
