@@ -343,6 +343,40 @@ input[type=text],input[type=tel],textarea{font:16px Figtree,sans-serif;color:var
 @keyframes mIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
 @media(max-width:1100px){.hd{flex-wrap:wrap;row-gap:6px}nav{order:4;flex-basis:100%;overflow-x:auto}.srch{order:3;flex:1 1 220px;width:auto}.logo{margin-inline-end:auto}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 20px}}
+/* text underline sweep (left to right), glow, slide-in, tap feedback */
+nav button,nav a,.fcols button,.fcols a,.cb h3 button,.cat .t,.rm,.tools h2,.sunnah h2,.sc h3,.hero h1{--u:var(--gold)}
+nav button,nav a{position:relative;transition:background-color .3s,color .3s,transform .2s}
+nav button::after,nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;border-radius:2px;background:var(--u);transform:scaleX(0);transform-origin:left;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.cb h3 button,.fcols button,.fcols a,.rm,.cat .t{background-image:linear-gradient(var(--u),var(--u));background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;transition:background-size .4s cubic-bezier(.2,.8,.2,1),color .3s,transform .25s;transform-origin:left center}
+.cb h3 button:hover{text-decoration:none}
+.tools h2,.sunnah h2,.sc h3{background-image:linear-gradient(var(--u),var(--u));background-repeat:no-repeat;background-position:0 100%;background-size:0 3px;transition:background-size .5s cubic-bezier(.2,.8,.2,1);width:fit-content;max-width:100%;padding-bottom:4px}
+@media(hover:hover){
+ nav button:hover::after,nav a:hover::after{transform:scaleX(1)}
+ nav button:hover,nav a:hover{transform:translateY(-1px)}
+ .cb h3 button:hover,.fcols button:hover,.fcols a:hover,.rm:hover{background-size:100% 2px;color:#17803f}
+ .cat:hover .t{background-size:100% 2px}
+ .cat:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 18px #0a1f1a22}
+ .tools h2:hover,.sunnah h2:hover,.sc:hover h3{background-size:100% 3px}
+ .add:hover{box-shadow:0 0 0 4px #c9962244,0 8px 18px #c9962266}
+ .ovb:hover{box-shadow:0 0 0 4px #17803f33,0 8px 18px #17803f55}
+ .heart:hover{transform:scale(1.12);box-shadow:0 4px 12px #0003}
+}
+.cat{transition:border-color .3s,transform .25s,box-shadow .3s,background-color .3s}
+.tu,.tu *{color:#17803f}
+nav button.tu::after,nav a.tu::after{transform:scaleX(1)}
+.cb h3 button.tu,.fcols .tu,.rm.tu{background-size:100% 2px;transform:scale(1.04)}
+.cat.tu{transform:scale(1.05);border-color:var(--gold)}.cat.tu .t{background-size:100% 2px}
+.tools h2.tu,.sunnah h2.tu,.sc h3.tu{background-size:100% 3px}
+.heart:active{transform:scale(.88)}
+.heart[aria-pressed=true]{animation:hpop .45s ease}
+@keyframes hpop{40%{transform:scale(1.3)}}
+.card{animation:cardIn .55s cubic-bezier(.2,.8,.2,1) both}
+.grid .card:nth-child(2){animation-delay:.05s}.grid .card:nth-child(3){animation-delay:.1s}.grid .card:nth-child(4){animation-delay:.15s}.grid .card:nth-child(n+5){animation-delay:.2s}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.sc,.vc,.ccard{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+@media(hover:hover){.sc:hover,.vc:hover,.ccard:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 36px #0a1f1a2e}.ccard:hover img{transform:scale(1.07)}}
+.sc:active,.vc:active,.ccard:active{transform:scale(1.02)}
+@media(prefers-reduced-motion:reduce){.card{animation:none}.card,.cat,.sc,.vc,.ccard{transition:none}.card:hover,.card:active{transform:none}.rip{display:none}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.card .cb{padding:10px 12px 12px}.card .cb h3{font-size:17px}.card .pr{font-size:17px}.btns{flex-direction:column;gap:8px}.btns .add,.btns .ovb{min-height:44px;width:100%;font-size:14px}}
 </style>
 </head>
@@ -708,6 +742,8 @@ $('#vgrid').innerHTML=VAR.map(x=>`<article class="vc"><div class="im"><img data-
 $('#bgrid').innerHTML=BEN.map(x=>`<article class="vc"><div class="im"><img data-hide src="${PH(x.img,700)}" alt="${x.t}" loading="lazy"></div><div class="tx"><h3>${x.t} <span lang="ur" dir="rtl">${x.ar}</span></h3><p>${x.d}</p><button class="btn em" data-go="${x.go}">Shop ${x.t.split(' ')[0].toLowerCase()}</button></div></article>`).join('');
 $('#sg').innerHTML=SUN.map(x=>`<div class="sc"><div class="im">${svgArt(x.art,x.go)}<img data-hide src="${PH(x.img,800)}" alt="${x.t}" loading="lazy"></div><div class="tx"><h3>${x.t}</h3><q>${x.q}</q><span class="src">${x.src}</span><button class="btn" data-go="${x.go}">Shop ${x.t.toLowerCase()}</button></div></div>`).join('');
 
+{const TU='nav button,nav a,.fcols button,.fcols a,.cb h3 button,.cat,.rm,.tools h2,.sunnah h2,.sc h3';let tuEl=null;const tuOn=e=>{const t=e.target.closest&&e.target.closest(TU);if(t&&!e.target.closest('#adm')){tuEl=t;t.classList.add('tu')}};const tuOff=()=>{if(tuEl){const x=tuEl;tuEl=null;setTimeout(()=>x.classList.remove('tu'),520)}};
+document.addEventListener('touchstart',tuOn,{passive:true});document.addEventListener('mousedown',tuOn);document.addEventListener('touchend',tuOff,{passive:true});document.addEventListener('touchcancel',tuOff,{passive:true});document.addEventListener('mouseup',tuOff);}
 {let tzEl=null;const clr=()=>{if(tzEl){const e=tzEl;tzEl=null;setTimeout(()=>e.classList.remove('tz'),160)}};
 document.addEventListener('touchstart',e=>{if(e.target.closest('#adm'))return;const t=e.target,x=e.touches[0];const tx=t.closest('h1,h2,h3,p,li,.org,.arn,.pr');if(tx&&!t.closest('button,a,input,select,textarea')){tzEl=tx;tx.classList.add('tz')}
  if(!t.closest('button,a,input,select,textarea,label,[data-open],.card')){const r=document.createElement('span');r.className='rip';r.style.left=x.clientX+'px';r.style.top=x.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),650)}},{passive:true});
